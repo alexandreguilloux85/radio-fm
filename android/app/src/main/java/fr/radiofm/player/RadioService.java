@@ -11,7 +11,10 @@ import java.util.*;
 import java.text.Normalizer;
 
 public class RadioService extends MediaBrowserService {
-    private static final String CHANNEL = "direct", ROOT = "stations", PAUSE = "fr.radiofm.PAUSE";
+    private static final String CHANNEL = "direct", ROOT = "root", PAUSE = "fr.radiofm.PAUSE";
+    static final String STATIONS = "stations";
+    private static final String PLAYABLE_STYLE = "android.media.browse.CONTENT_STYLE_PLAYABLE_HINT";
+    private static final int GRID_STYLE = 2;
     private static final int NOTICE = 1;
     private static final long ACTIONS = PlaybackState.ACTION_PLAY | PlaybackState.ACTION_PAUSE |
         PlaybackState.ACTION_STOP | PlaybackState.ACTION_PLAY_PAUSE | PlaybackState.ACTION_PLAY_FROM_MEDIA_ID |
@@ -104,13 +107,27 @@ public class RadioService extends MediaBrowserService {
         return Normalizer.normalize(text.toLowerCase(Locale.FRENCH), Normalizer.Form.NFD)
             .replace("deux","2").replaceAll("[^a-z0-9]", "");
     }
-    @Override public BrowserRoot onGetRoot(String client, int uid, Bundle hints) { return new BrowserRoot(ROOT, null); }
+    @Override public BrowserRoot onGetRoot(String client, int uid, Bundle hints) {
+        Bundle styles = new Bundle();
+        styles.putInt(PLAYABLE_STYLE, GRID_STYLE);
+        return new BrowserRoot(ROOT, styles);
+    }
+    private MediaItem stationsFolder() {
+        Bundle styles = new Bundle();
+        styles.putInt(PLAYABLE_STYLE, GRID_STYLE);
+        MediaDescription folder = new MediaDescription.Builder().setMediaId(STATIONS)
+            .setTitle("Mes stations").setExtras(styles)
+            .setIconUri(android.net.Uri.parse("android.resource://" + getPackageName() + "/drawable/radio")).build();
+        return new MediaItem(folder, MediaItem.FLAG_BROWSABLE);
+    }
     @Override public void onLoadChildren(String parent, Result<List<MediaItem>> result) {
         List<MediaItem> items = new ArrayList<>();
-        if (ROOT.equals(parent)) for (Station station : stations) items.add(station.item());
+        if (ROOT.equals(parent)) items.add(stationsFolder());
+        else if (STATIONS.equals(parent)) for (Station station : stations) items.add(station.item());
         result.sendResult(items);
     }
     @Override public void onLoadItem(String id, Result<MediaItem> result) {
+        if (STATIONS.equals(id)) { result.sendResult(stationsFolder()); return; }
         for (Station station : stations) if (station.id.equals(id)) { result.sendResult(station.item()); return; }
         result.sendResult(null);
     }
@@ -130,7 +147,7 @@ public class RadioService extends MediaBrowserService {
         Station s = stations.get(index);
         session.setMetadata(new MediaMetadata.Builder().putString(MediaMetadata.METADATA_KEY_MEDIA_ID,s.id)
             .putString(MediaMetadata.METADATA_KEY_TITLE,s.name).putString(MediaMetadata.METADATA_KEY_ARTIST,liveTitle)
-            .putBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART,s.logo).build());
+            .putString(MediaMetadata.METADATA_KEY_ALBUM_ART_URI,s.logoUri.toString()).build());
     }
     private void state(int value, String error) {
         PlaybackState.Builder state = new PlaybackState.Builder().setActions(ACTIONS)

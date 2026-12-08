@@ -17,8 +17,10 @@ final class Station {
     final String id, name, url;
     final boolean icy;
     final Bitmap logo;
+    final android.net.Uri logoUri;
     Station(Context context, JSONObject row) throws Exception {
         id = row.getString("id");
+        logoUri = android.net.Uri.parse("android.resource://" + context.getPackageName() + "/drawable/station_" + id);
         name = row.getString("name");
         icy = row.optBoolean("icy");
         url = row.getString("url");
@@ -28,7 +30,7 @@ final class Station {
     }
     MediaItem item() {
         MediaDescription description = new MediaDescription.Builder().setMediaId(id)
-            .setTitle(name).setIconBitmap(logo).build();
+            .setTitle(name).setIconUri(logoUri).build();
         return new MediaItem(description, MediaItem.FLAG_PLAYABLE);
     }
     static List<Station> read(Context context) {

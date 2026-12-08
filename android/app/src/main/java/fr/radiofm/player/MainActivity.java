@@ -88,7 +88,7 @@ public class MainActivity extends Activity {
                 setMediaController(controller); controller.registerCallback(updates);
                 updates.onMetadataChanged(controller.getMetadata()); render(controller.getPlaybackState());
                 toggle.setEnabled(true);
-                browser.subscribe(browser.getRoot(),new MediaBrowser.SubscriptionCallback() {
+                browser.subscribe(RadioService.STATIONS,new MediaBrowser.SubscriptionCallback() {
                     @Override public void onChildrenLoaded(String parent,List<MediaBrowser.MediaItem> items) {
                         stationList.removeAllViews();
                         for (MediaBrowser.MediaItem item : items) addStation(item.getDescription());
@@ -100,7 +100,7 @@ public class MainActivity extends Activity {
     }
     private void addStation(MediaDescription item) {
         ImageButton tile = new ImageButton(this);
-        tile.setImageBitmap(item.getIconBitmap());
+        tile.setImageURI(item.getIconUri());
         tile.setPadding(dp(10),dp(10),dp(10),dp(10));
         tile.setScaleType(ImageView.ScaleType.FIT_CENTER);
         tile.setContentDescription("Écouter " + item.getTitle()); tile.setTag(item.getMediaId());

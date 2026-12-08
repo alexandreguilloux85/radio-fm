@@ -7,8 +7,21 @@ android {
         applicationId 'fr.radiofm.player'
         minSdk 26
         targetSdk 35
-        versionCode 3
-        versionName '1.2'
+        versionCode 4
+        versionName '1.3'
     }
     sourceSets.main.assets.srcDirs = ['../../docs']
 }
+
+// Android Auto lit les logos via des URI android.resource.
+def artworkDir = layout.buildDirectory.dir('generated/stationArtwork')
+def prepareArtwork = tasks.register('prepareStationArtwork', Sync) {
+    from('../../docs/logos') {
+        include '*.png'
+        into 'drawable-nodpi'
+        rename { name -> "station_${name}" }
+    }
+    into artworkDir
+}
+android.sourceSets.main.res.srcDir(artworkDir)
+tasks.named('preBuild').configure { dependsOn prepareArtwork }
