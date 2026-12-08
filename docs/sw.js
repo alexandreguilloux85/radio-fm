@@ -1,4 +1,4 @@
-const cacheName = 'radio-fm-shell-v3';
+const cacheName = 'radio-fm-shell-v4';
 const base = new URL('./', self.location);
 self.addEventListener('install', event => event.waitUntil((async () => {
   const cache = await caches.open(cacheName);
