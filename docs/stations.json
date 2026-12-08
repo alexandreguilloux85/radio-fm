@@ -1,0 +1,45 @@
+[
+  {
+    "id": "inter",
+    "name": "France Inter",
+    "url": "https://icecast.radiofrance.fr/franceinter-midfi.mp3",
+    "icy": false
+  },
+  {
+    "id": "info",
+    "name": "franceinfo",
+    "url": "https://icecast.radiofrance.fr/franceinfo-midfi.mp3",
+    "icy": false
+  },
+  {
+    "id": "culture",
+    "name": "France Culture",
+    "url": "https://icecast.radiofrance.fr/franceculture-midfi.mp3",
+    "icy": false
+  },
+  {
+    "id": "fip",
+    "name": "FIP",
+    "url": "https://icecast.radiofrance.fr/fip-midfi.mp3",
+    "icy": false
+  },
+  {
+    "id": "rtl",
+    "name": "RTL",
+    "url": "https://icecast.rtl.fr/rtl-1-44-128?listen=webCdn",
+    "icy": true
+  },
+  {
+    "id": "rtl2",
+    "name": "RTL2",
+    "url": "https://icecast.rtl2.fr/rtl2-1-44-128?listen=webCdn",
+    "icy": true
+  },
+  {
+    "id": "europe2",
+    "name": "Europe 2",
+    "url": "https://europe2.lmn.fm/europe2.mp3",
+    "icy": true,
+    "metadataHls": "https://europe2.lmn.fm/europe2-85000/playlist.m3u8"
+  }
+]
