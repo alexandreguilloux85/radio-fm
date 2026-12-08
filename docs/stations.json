@@ -41,5 +41,11 @@
     "url": "https://europe2.lmn.fm/europe2.mp3",
     "icy": true,
     "metadataHls": "https://europe2.lmn.fm/europe2-85000/playlist.m3u8"
+  },
+  {
+    "id": "nostalgie",
+    "name": "Nostalgie",
+    "url": "https://streaming.nrjaudio.fm/oug7girb92oc",
+    "icy": true
   }
 ]

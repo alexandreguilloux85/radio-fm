@@ -36,7 +36,7 @@ public class RadioService extends MediaBrowserService {
             String result;
             try { result = StreamTitle.read(station.url); }
             catch (java.io.IOException e) { result = ""; }
-            final String title = result;
+            final String title = station.id.equals("nostalgie") && result.matches("(\\d{5,})\\s*-\\s*\\1") ? "" : result;
             titleHandler.post(() -> {
                 if (player != current) return;
                 if (!liveTitle.equals(title)) {

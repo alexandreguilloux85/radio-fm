@@ -9,3 +9,4 @@ Les marques appartiennent aux éditeurs des radios. Fichiers utilisés pour iden
 - [RTL](https://thumb.wikimedia.org/wikipedia/commons/thumb/5/51/RTL_logo.svg/langfr-250px-RTL_logo.svg.png)
 - [RTL2](https://thumb.wikimedia.org/wikipedia/fr/thumb/5/51/RTL2.png/250px-RTL2.png)
 - [Europe 2](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Europe_2_noir_2024.png/250px-Europe_2_noir_2024.png)
+- [Nostalgie](https://fr.wikipedia.org/wiki/Fichier:Nostalgie_logo_2015.png)

@@ -4,6 +4,7 @@ const cards = [];
 let titleRequest, titleTimer;
 function displayTitle(title = '') {
   const station = stations[selected];
+  if (station.id === 'nostalgie' && /^(\d{5,})\s*-\s*\1$/.test(title)) title = '';
   el('programme').textContent = title;
   el('programme').hidden = !title;
   if ('mediaSession' in navigator) navigator.mediaSession.metadata = new MediaMetadata({
