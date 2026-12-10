@@ -59,5 +59,11 @@
     "metadataHls": "https://europe2.lmn.fm/europe2-85000/playlist.m3u8",
     "scheduleSlug": "europe-2",
     "metadataUrl": "https://api.radio.de/stations/now-playing?stationIds=europe2"
+  },
+  {
+    "id": "radiocollege",
+    "name": "Radio Collège",
+    "url": "https://stream.radiocollege.fr/128.mp3",
+    "icy": true
   }
 ]
