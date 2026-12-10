@@ -1,0 +1,9 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#172723"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icons/radio-192.png"><link rel="stylesheet" href="style.css"><title>Radio FM</title></head>
+<body><main><header><img src="icons/radio-192.png" alt="" width="44" height="44"><h1>Radio FM</h1><button id="install" hidden>Installer</button></header>
+<section class="receiver" aria-label="Lecteur radio"><div class="readout"><span class="pilot"></span><span id="state" role="status">Prêt à écouter</span></div>
+<div class="display"><div><h2 id="name">France Inter</h2><p id="programme" hidden></p></div><button id="toggle" aria-label="Écouter France Inter" disabled><span aria-hidden="true">▶</span></button></div>
+<div class="dial" aria-hidden="true"><i></i></div></section>
+<h2 class="section-title">Mes stations</h2><div id="stations" aria-label="Mes stations"></div><noscript>Active JavaScript pour écouter la radio.</noscript>
+</main><script src="hls-title.js" defer></script><script src="app.js" defer></script></body></html>
