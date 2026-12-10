@@ -31,15 +31,14 @@ public class RadioService extends MediaBrowserService {
     private String liveTitle = "";
     private final Handler titleHandler = new Handler(Looper.getMainLooper());
     private final java.util.concurrent.ExecutorService titleWorker = java.util.concurrent.Executors.newSingleThreadExecutor();
+    private NowPlaying nowPlaying;
+    private java.util.concurrent.Future<?> pendingTitle;
     private void refreshTitle() {
         final MediaPlayer current = player;
         Station station = stations.get(index);
-        if (current == null || !station.icy) return;
-        titleWorker.execute(() -> {
-            String result;
-            try { result = StreamTitle.read(station.url); }
-            catch (java.io.IOException e) { result = ""; }
-            final String title = station.id.equals("nostalgie") && result.matches("(\\d{5,})\\s*-\\s*\\1") ? "" : result;
+        if (current == null) return;
+        pendingTitle = titleWorker.submit(() -> {
+            String title = nowPlaying.read(station);
             titleHandler.post(() -> {
                 if (player != current) return;
                 if (!liveTitle.equals(title)) {
@@ -57,6 +56,7 @@ public class RadioService extends MediaBrowserService {
     @Override public void onCreate() {
         super.onCreate();
         stations = Station.read(this);
+        nowPlaying = new NowPlaying(getSharedPreferences("programmes", MODE_PRIVATE), stations);
         String saved = getSharedPreferences("radio", MODE_PRIVATE).getString("station", "");
         for (int i = 0; i < stations.size(); i++) if (stations.get(i).id.equals(saved)) index = i;
         audio = getSystemService(AudioManager.class);
@@ -186,6 +186,7 @@ public class RadioService extends MediaBrowserService {
         } catch (Exception e) { fail("Lecture indisponible · Réessayer"); }
     }
     private void releasePlayer() {
+        if (pendingTitle != null) pendingTitle.cancel(true);
         titleHandler.removeCallbacksAndMessages(null);
         if (!liveTitle.isEmpty()) { liveTitle = ""; metadata(); }
         if (player != null) { MediaPlayer old = player; player = null; old.release(); }

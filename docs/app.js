@@ -12,48 +12,64 @@ function displayTitle(title = '') {
     artwork: [{src:'logos/' + station.id + '.png', sizes:'256x256', type:'image/png'}]
   });
 }
+function fipTitle(feed, now = Date.now() / 1000) {
+  if (feed.stationName !== 'fip') return '';
+  for (const song of [feed.now, feed.next]) {
+    if (!(song?.startTime > 0 && song.startTime <= now && now < song.endTime)) continue;
+    const title = song.firstLine?.title?.trim();
+    if (title) return [song.secondLine?.title?.trim(), title].filter(Boolean).join(' — ');
+  }
+  return '';
+}
+async function icyTitle(station, signal) {
+  const response = await fetch(station.url, {
+    headers:{'Icy-MetaData':'1'}, cache:'no-store', signal
+  });
+  const interval = Number(response.headers.get('icy-metaint'));
+  if (!response.ok || interval <= 0 || interval > 65536) return '';
+  const reader = response.body.getReader();
+  const prefix = new Uint8Array(interval + 1 + 4080);
+  let used = 0;
+  while (used < prefix.length) {
+    const {value, done} = await reader.read();
+    if (done) break;
+    const n = Math.min(value.length, prefix.length - used);
+    prefix.set(value.subarray(0,n),used);
+    used += n;
+    if (used <= interval) continue;
+    const end = interval + 1 + 16 * prefix[interval];
+    if (used < end) continue;
+    const bytes = prefix.subarray(interval + 1,end);
+    let text;
+    try { text = new TextDecoder('utf-8',{fatal:true}).decode(bytes); }
+    catch { text = new TextDecoder('windows-1252').decode(bytes); }
+    return /StreamTitle='(.*?)';/s.exec(text)?.[1]?.trim() || '';
+  }
+  return '';
+}
 async function refreshTitle(audio, station) {
   if (player !== audio) return;
   const controller = new AbortController();
   titleRequest = controller;
   const timeout = setTimeout(() => controller.abort(), 12000);
+  let title = '';
   try {
-    if (station.metadataHls) {
-      const title = await hlsTitle(station.metadataHls,controller.signal);
-      if (player === audio) displayTitle(title);
-      return;
+    if (station.id === 'fip') {
+      const response = await fetch(station.metadataUrl, {cache:'no-store', signal:controller.signal});
+      if (response.ok) title = fipTitle(await response.json());
+    } else if (station.metadataHls) {
+      title = await hlsTitle(station.metadataHls,controller.signal);
+    } else {
+      title = await icyTitle(station, controller.signal);
     }
-    const response = await fetch(station.url, {
-      headers:{'Icy-MetaData':'1'}, cache:'no-store', signal:controller.signal
-    });
-    const interval = Number(response.headers.get('icy-metaint'));
-    if (!response.ok || interval <= 0 || interval > 65536) return;
-    const reader = response.body.getReader();
-    const prefix = new Uint8Array(interval + 1 + 4080);
-    let used = 0;
-    while (used < prefix.length) {
-      const {value, done} = await reader.read();
-      if (done) break;
-      const n = Math.min(value.length, prefix.length - used);
-      prefix.set(value.subarray(0,n),used);
-      used += n;
-      if (used <= interval) continue;
-      const end = interval + 1 + 16 * prefix[interval];
-      if (used < end) continue;
-      const bytes = prefix.subarray(interval + 1,end);
-      let text;
-      try { text = new TextDecoder('utf-8',{fatal:true}).decode(bytes); }
-      catch { text = new TextDecoder('windows-1252').decode(bytes); }
-      const match = /StreamTitle='(.*?)';/s.exec(text);
-      if (player === audio) displayTitle(match?.[1]?.trim() || '');
-      break;
-    }
-  } catch {
-    if (player === audio) displayTitle();
-  } finally {
+  } catch { /* Le direct continue si les titres sont indisponibles. */ }
+  finally {
     clearTimeout(timeout);
     controller.abort();
-    if (player === audio) titleTimer = setTimeout(() => refreshTitle(audio,station),60000);
+    if (player === audio) {
+      displayTitle(title);
+      titleTimer = setTimeout(() => refreshTitle(audio,station),60000);
+    }
   }
 }
 function state(label, playing = false) {
@@ -96,7 +112,7 @@ function play(index) {
   state('Connexion au direct…');
   audio.src = stations[index].url;
   audio.play().then(() => {
-    if (stations[index].icy) refreshTitle(audio,stations[index]);
+    if (stations[index].icy || stations[index].id === 'fip') refreshTitle(audio,stations[index]);
   }).catch(failed);
 }
 async function init() {

@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 final class Station {
-    final String id, name, url;
+    final String id, name, url, metadataUrl, scheduleSlug;
     final boolean icy;
     final Bitmap logo;
     final android.net.Uri logoUri;
@@ -23,6 +23,8 @@ final class Station {
         logoUri = android.net.Uri.parse("android.resource://" + context.getPackageName() + "/drawable/station_" + id);
         name = row.getString("name");
         icy = row.optBoolean("icy");
+        metadataUrl = row.optString("metadataUrl");
+        scheduleSlug = row.optString("scheduleSlug");
         url = row.getString("url");
         try (InputStream input = context.getAssets().open("logos/" + id + ".png")) {
             logo = Bitmap.createScaledBitmap(BitmapFactory.decodeStream(input), 128, 128, true);

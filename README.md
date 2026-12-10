@@ -4,9 +4,13 @@ Huit radios françaises en direct, avec leur logo. Touche une station pour lance
 
 ## Les informations du direct
 
-Sur téléphone, deux grandes touches affichent les logos par ligne. À partir de 600 px (600 dp dans l’application), la grille passe à trois colonnes. Pendant l’écoute de RTL, RTL2, Europe 2 ou Nostalgie, le lecteur consulte une petite portion du flux environ une fois par minute. Il affiche le texte transmis sous le nom de la station. Selon le diffuseur, il peut s’agir d’un morceau, d’un artiste ou d’une émission. Quand le titre manque, la ligne reste masquée. Les quatre flux MP3 Radio France n’ont pas fourni de métadonnées ICY lors des essais.
+Sur le téléphone, la grille présente deux logos par ligne et passe à trois sur les écrans larges. Le nom du morceau ou de l’émission s’affiche sous la station et se met à jour environ une fois par minute pendant l’écoute.
 
-Sur Android, le lecteur demande le champ ICY StreamTitle. Sur le web, Europe 2 limite les en-têtes accessibles au navigateur. Le lecteur consulte donc les balises ID3 de son flux HLS. Les deux flux peuvent transmettre des informations différentes. Aucun compte, clé ou téléchargement de grille nécessaire.
+Dans l’APK 1.5, le téléphone, la notification et Android Auto reçoivent le même texte. Le lecteur consulte d’abord le titre inclus dans les flux qui en proposent. FIP fournit le morceau et l’artiste via FIP Metadata. Pour Nostalgie et Europe 2, radio.fr complète le flux. RTL2 indique le morceau lorsque son relevé « Quel est ce titre ? » couvre l’heure d’écoute. RTL et RTL2 publient aussi l’émission en cours via leur lecteur officiel.
+
+En l’absence de titre, l’APK affiche « Émission prévue » pour le créneau correspondant à l’heure de Paris dans la grille de MyRadioEnLigne. Cette grille couvre les sept stations autres que FIP. Le téléphone la télécharge à la demande et la conserve pour la journée. Les changements d’antenne de dernière minute peuvent décaler l’émission. Si aucune information n’est disponible, le direct continue et la ligne de titre reste vide.
+
+Sur le web, FIP utilise la même source de titres. Europe 2 lit les balises ID3 de son flux HLS, et les autres flux compatibles utilisent le champ ICY StreamTitle que le diffuseur rend accessible au navigateur. La grille de programmes est réservée à l’APK.
 
 ## Installer sur Android
 
