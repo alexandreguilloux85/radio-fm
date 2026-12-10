@@ -1,14 +1,14 @@
 # Radio FM
 
-Huit radios françaises en direct, avec leur logo. Touche une station pour lancer l’écoute. Le lecteur mémorise la dernière station choisie. Une connexion Internet est nécessaire pour écouter le direct.
+Neuf radios françaises en direct, avec leur logo. Touche une station pour lancer l’écoute. Le lecteur mémorise la dernière station choisie. Une connexion Internet est nécessaire pour écouter le direct.
 
 ## Les informations du direct
 
 Sur le téléphone, la grille présente deux logos par ligne et passe à trois sur les écrans larges. Le nom du morceau ou de l’émission s’affiche sous la station et se met à jour environ une fois par minute pendant l’écoute.
 
-Dans l’APK 1.5, le téléphone, la notification et Android Auto reçoivent le même texte. Le lecteur consulte d’abord le titre inclus dans les flux qui en proposent. FIP fournit le morceau et l’artiste via FIP Metadata. Pour Nostalgie et Europe 2, radio.fr complète le flux. RTL2 indique le morceau lorsque son relevé « Quel est ce titre ? » couvre l’heure d’écoute. RTL et RTL2 publient aussi l’émission en cours via leur lecteur officiel.
+Dans l’APK, le téléphone, la notification et Android Auto reçoivent le même texte. Le lecteur consulte d’abord le titre inclus dans les flux qui en proposent. FIP fournit le morceau et l’artiste via FIP Metadata. Pour Nostalgie et Europe 2, radio.fr complète le flux. RTL2 indique le morceau lorsque son relevé « Quel est ce titre ? » couvre l’heure d’écoute. RTL et RTL2 publient aussi l’émission en cours via leur lecteur officiel.
 
-En l’absence de titre, l’APK affiche « Émission prévue » pour le créneau correspondant à l’heure de Paris dans la grille de MyRadioEnLigne. Cette grille couvre les sept stations autres que FIP. Le téléphone la télécharge à la demande et la conserve pour la journée. Les changements d’antenne de dernière minute peuvent décaler l’émission. Si aucune information n’est disponible, le direct continue et la ligne de titre reste vide.
+En l’absence de titre, l’APK affiche « Émission prévue » pour le créneau correspondant à l’heure de Paris dans la grille de MyRadioEnLigne. Cette grille couvre sept stations du catalogue. FIP et Radio Collège utilisent leurs informations de direct. Le téléphone la télécharge à la demande et la conserve pour la journée. Les changements d’antenne de dernière minute peuvent décaler l’émission. Si aucune information n’est disponible, le direct continue et la ligne de titre reste vide.
 
 Sur le web, FIP utilise la même source de titres. Europe 2 lit les balises ID3 de son flux HLS, et les autres flux compatibles utilisent le champ ICY StreamTitle que le diffuseur rend accessible au navigateur. La grille de programmes est réservée à l’APK.
 
@@ -16,7 +16,7 @@ Sur le web, FIP utilise la même source de titres. Europe 2 lit les balises ID3 
 
 **Pour écouter sur le téléphone et dans Android Auto**, télécharge [Radio-FM.apk](https://raw.githubusercontent.com/alexandreguilloux85/radio-fm/main/downloads/Radio-FM.apk) depuis le téléphone, ouvre le fichier téléchargé et installe-le. Autorise l’installation depuis ce navigateur ou ce gestionnaire de fichiers si Android le demande. L’application fonctionne à partir d’Android 8. Ouvre Radio FM et touche le logo d’une station. Si tu as installé la première version envoyée par chat, désinstalle-la avant la version 1.3 qui utilise une nouvelle signature.
 
-**Dans la voiture**, connecte le téléphone à Android Auto et sélectionne Radio FM dans le lanceur. Ouvre **Mes stations** sur l’écran de la voiture. La liste présente France Inter, franceinfo, France Culture, FIP, RTL, RTL2, Europe 2 et Nostalgie. Les commandes média permettent de changer de station, de suspendre et de reprendre le direct.
+**Dans la voiture**, connecte le téléphone à Android Auto et sélectionne Radio FM dans le lanceur. Ouvre **Mes stations** sur l’écran de la voiture. La liste présente France Inter, franceinfo, France Culture, FIP, RTL, RTL2, Europe 2, Nostalgie et Radio Collège. Les commandes média permettent de changer de station, de suspendre et de reprendre le direct.
 
 Pour cet APK personnel installé hors Play Store, si Radio FM est absente, ouvre les paramètres **Android Auto** sur le téléphone. En bas de la page, appuie sur **Version**, puis dix fois sur **Informations sur la version et les autorisations** et confirme. Dans le menu ⋮, ouvre **Paramètres pour développeurs** et active **Sources inconnues**. Vérifie **Personnaliser le lanceur**, puis reconnecte le téléphone. Fais ce réglage à l’arrêt. [Instructions Android Auto de Google](https://developer.android.com/training/cars/testing?hl=fr#unknown-sources)
 
