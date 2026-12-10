@@ -11,3 +11,4 @@ Les marques appartiennent aux éditeurs des radios. Fichiers utilisés pour iden
 - [Europe 2](https://thumb.wikimedia.org/wikipedia/commons/thumb/4/47/Europe_2_noir_2024.png/250px-Europe_2_noir_2024.png)
 - [Nostalgie](https://fr.wikipedia.org/wiki/Fichier:Nostalgie_logo_2015.png)
 - [Radio Collège](https://radiocollege.fr/wp-content/uploads/2018/01/Logo_RC_facebook.jpg)
+- [RMC](https://commons.wikimedia.org/wiki/File:RMC_2025.svg)
